@@ -12,7 +12,8 @@ export const TIER_NUMBER: Record<Rank | 'Obscurus', number> = Object.fromEntries
 export const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI'] as const;
 
 /**
- * Badge art for a rank: the game's current Art Deco rank cards (ranked/badges/rankN/badge_lg.png), Obscurus 0 to Eternus 11.
+ * Badge art for a rank (the animal plaque from the Deadlock Wiki's Ranked Mode page).
+ * Obscurus (unranked), Initiate and Acolyte come from the game's own files (ranked/badges/rankNN_lg).
  */
 export function rankBadge(rank: string): string | undefined {
   const t = TIER_NUMBER[rank as Rank | 'Obscurus'];
