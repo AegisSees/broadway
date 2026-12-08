@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Broadway, direction C: home</title><link rel="stylesheet" href="c.css"></head><body>
+<header class="bar"><div class="wrap">
+  <a class="brand" href="c-home.html"><i aria-hidden="true"></i>Broadway</a>
+  <nav aria-label="Main">
+    <div class="grp l-b"><a href="#">Tier list</a><a href="c-hero.html">Heroes</a></div>
+    <div class="grp l-g"><a href="#">Builds</a><a href="#">Items</a><a href="#">Draft</a></div>
+    <div class="grp l-y"><a href="#">Players</a><a href="#">Matches</a><a href="#">Leaderboard</a></div>
+  </nav>
+  <div class="patron" role="group" aria-label="Choose your Patron"><button class="arch" type="button" aria-label="The Archmother" onclick="document.documentElement.dataset.theme='arch'"><i></i></button><button class="king" type="button" aria-label="The Hidden King" onclick="document.documentElement.dataset.theme='king'"><i></i></button></div>
+  <button class="menu-btn" type="button">Menu</button>
+</div></header>
+<main>
+<section class="stage"><span class="ritual" aria-hidden="true"></span><div class="wrap"><div class="copy">
+  <p class="kicker">Unofficial Deadlock stats</p>
+  <h1>Find your Edge, <em>Rule Manhattan</em></h1>
+  <label class="search"><input type="search" placeholder="Search a hero, item or player"><kbd>/</kbd></label>
+  <p class="stamp" id="stamp"></p>
+</div></div></section>
+
+<section class="block"><div class="wrap">
+  <header><h2>Strongest this patch</h2><span class="muted">Tier from win rate and how often they're picked</span><a class="more" href="#">Full tier list</a></header>
+  <div class="deck" id="deck"></div>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <header><h2>Walk the lanes</h2></header>
+  <div class="lanes">
+    <a class="lane l-b" href="#"><img src="../../src/assets/lanes/broadway-hex-jazz.webp" alt=""><small>Broadway</small><h3>Tier list and heroes</h3><p>Who wins, at which rank, against whom.</p></a>
+    <a class="lane l-g" href="#"><img src="../../src/assets/lanes/greenwich-park.webp" alt=""><small>Greenwich</small><h3>Builds, items and draft</h3><p>What to buy, and when it actually pays.</p></a>
+    <a class="lane l-y" href="#"><img src="../../src/assets/lanes/york-docks.webp" alt=""><small>York</small><h3>Players and matches</h3><p>Look anyone up. Live games and the leaderboard.</p></a>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap"><span>Not affiliated with Valve. Game assets © Valve Corporation.</span><span><a href="#">About and method</a></span></div></footer>
+<script src="data.js"></script><script src="common.js"></script>
+<script>
+$('#stamp').innerHTML = stampText(D.tier.meta);
+const masks = ['g/mask1.png', 'g/mask2.png', 'g/mask3.png'];
+$('#deck').innerHTML = D.tier.rows.slice(0, 6).map((r, i) => `<a class="hcard" href="c-hero.html">
+  <span class="art"><span class="pic" style="--m:url('${masks[i % 3]}');--bgimg:url('${A}hero-bg/${r.slug}.webp')"><img src="${A}gloat/${r.slug}.webp" alt=""></span><img class="wm" src="${wordmark(r.slug)}" alt="${nameOf(r.slug)}"></span>
+  <span class="meta">${tierMark(r.tier)}<b class="num">${pct(r.winRate)}</b><small>${rangeBar(r.rate)}</small><small>${int(r.matches)} matches</small></span></a>`).join('');
+</script></body></html>

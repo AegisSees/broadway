@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Broadway, direction D: home</title><link rel="stylesheet" href="d.css"></head><body>
+<header class="bar"><div class="wrap">
+  <a class="brand" href="d-home.html">Broadway</a>
+  <nav aria-label="Main">
+    <a class="l-b" href="#">Tier list</a><a class="l-b" href="d-hero.html">Heroes</a><span class="sep"></span>
+    <a class="l-g" href="#">Builds</a><a class="l-g" href="#">Items</a><a class="l-g" href="#">Draft</a><span class="sep"></span>
+    <a class="l-y" href="#">Players</a><a class="l-y" href="#">Matches</a><a class="l-y" href="#">Leaderboard</a>
+  </nav>
+  <button class="theme" type="button" onclick="toggleTheme()">Patron: <b>Switch</b></button>
+  <button class="menu-btn" type="button">Menu</button>
+</div></header>
+<main>
+<section class="wrap poster">
+  <div class="art" role="img" aria-label="City Never Sleeps poster art"></div>
+  <div class="copy">
+    <h1 class="plate">Find your Edge, <em>Rule Manhattan</em></h1>
+    <label class="search"><input type="search" placeholder="Search a hero, item or player"><kbd>/</kbd></label>
+    <p class="stamp" id="stamp"></p>
+  </div>
+</section>
+
+<section class="block"><div class="wrap">
+  <header><h2 class="plate sm">Strongest this patch</h2><span class="muted">Tier from win rate and how often they're picked</span><a class="more" href="#">Full tier list</a></header>
+  <div class="ballot" id="ballot"></div>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <header><h2 class="plate sm">Where to</h2></header>
+  <div class="doors">
+    <a class="door l-b" href="#"><span class="card" style="--c:url('g/card-play.webp')"><img src="g/card-roster-subject.webp" alt=""></span><span class="lbl"><i></i><h3>Heroes and tier list</h3></span><p>Who wins, at which rank, against whom.</p></a>
+    <a class="door l-g" href="#"><span class="card" style="--c:url('g/card-custom.webp')"><img src="g/card-custom-subject.webp" alt=""></span><span class="lbl"><i></i><h3>Builds and items</h3></span><p>What to buy, and when it actually pays.</p></a>
+    <a class="door l-y" href="#"><span class="card" style="--c:url('g/card-ranked.webp')"><img src="g/card-ranked-subject.webp" alt=""></span><span class="lbl"><i></i><h3>Players and leaderboard</h3></span><p>Look anyone up and see the top of each region.</p></a>
+    <a class="door l-y" href="#"><span class="card" style="--c:url('g/card-map.webp')"><img src="g/card-map-subject.webp" alt=""></span><span class="lbl"><i></i><h3>Live matches</h3></span><p>Games being played right now.</p></a>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap"><span>Not affiliated with Valve. Game assets © Valve Corporation.</span><span><a href="#">About and method</a></span></div></footer>
+<script src="data.js"></script><script src="common.js"></script>
+<script>
+$('#stamp').innerHTML = stampText(D.tier.meta);
+$('#ballot').innerHTML = D.tier.rows.slice(0, 6).map((r) => `<a class="vote" href="d-hero.html">
+  <span class="frame"><span class="pic" style="--bgimg:url('${A}hero-bg/${r.slug}.webp')"><img src="${A}gloat/${r.slug}.webp" alt=""></span></span>
+  <span class="name"><img src="${wordmark(r.slug)}" alt="${nameOf(r.slug)}"></span>
+  <span class="meta">${tierMark(r.tier)}<b class="num">${pct(r.winRate)}</b></span><small>${int(r.matches)} matches</small></a>`).join('');
+</script></body></html>
